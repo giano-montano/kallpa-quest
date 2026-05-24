@@ -63,16 +63,28 @@ function Mapa() {
               emoji="🚪"
               title="MUNDO 2: SALA DE CRISIS"
               sub="(Equipos)"
-              status={wp.mundo2Unlocked ? "unlocked" : "locked"}
-              onClick={() => wp.mundo2Unlocked ? toast("Próximamente en v2") : toast.error("Mundo 2 aún bloqueado")}
+              status={wp.mundo2Completed ? "done" : wp.mundo2Unlocked ? "unlocked" : "locked"}
+              onClick={() => {
+                if (wp.mundo2Completed || wp.mundo2Unlocked) {
+                  navigate({ to: "/mundo/2" });
+                } else {
+                  toast.error("Mundo 2 aún bloqueado");
+                }
+              }}
             />
             <span className="text-2xl text-slate-500 font-pixel">···</span>
             <World
               emoji="🏰"
               title="BOSS FINAL"
               sub="(Portales Corporativos)"
-              status="locked"
-              onClick={() => navigate({ to: "/boss-preview" })}
+              status={wp.bossCompleted ? "done" : wp.bossUnlocked ? "unlocked" : "locked"}
+              onClick={() => {
+                if (wp.bossUnlocked) {
+                  navigate({ to: "/mundo/3" });
+                } else {
+                  navigate({ to: "/boss-preview" });
+                }
+              }}
             />
           </div>
         </div>

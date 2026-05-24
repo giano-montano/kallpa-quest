@@ -60,27 +60,27 @@ export const crisisScenarios = [
     id: 1,
     setup: "Un cliente clave amenaza con cancelar el contrato. Sofía propone disculpas formales. Marco quiere ofrecer descuento inmediato. ¿Qué haces?",
     options: [
-      { id: "A", text: "Escuchar al cliente primero antes de proponer solución", reactions: { sofia: "Buena escucha activa.", marco: "Ok, pero no demoremos.", rosa: "Coincido." } },
-      { id: "B", text: "Combinar disculpa formal con propuesta concreta de mejora", reactions: { sofia: "Eso me gusta.", marco: "Está bien, pero rápido.", rosa: "Sólido." } },
-      { id: "C", text: "Ofrecer el descuento inmediato para no perder al cliente", reactions: { sofia: "Mmm, demasiado rápido.", marco: "¡Exacto!", rosa: "Es arriesgado a largo plazo." } }
+      { id: "A", text: "Escuchar al cliente primero antes de proponer solución", reactions: { sofía: "Buena escucha activa.", marco: "Ok, pero no demoremos.", rosa: "Coincido." } },
+      { id: "B", text: "Combinar disculpa formal con propuesta concreta de mejora", reactions: { sofía: "Eso me gusta.", marco: "Está bien, pero rápido.", rosa: "Sólido." } },
+      { id: "C", text: "Ofrecer el descuento inmediato para no perder al cliente", reactions: { sofía: "Mmm, demasiado rápido.", marco: "¡Exacto!", rosa: "Es arriesgado a largo plazo." } }
     ]
   },
   {
     id: 2,
     setup: "Sofía y Marco discuten frente al equipo. La tensión paraliza el trabajo. Rosa te mira esperando que actúes.",
     options: [
-      { id: "A", text: "Pedir hablar a solas con cada uno antes de continuar", reactions: { sofia: "Gracias por el espacio.", marco: "Bueno, hablemos.", rosa: "Sabia decisión." } },
-      { id: "B", text: "Proponer al equipo que cada uno defienda su postura por 2 minutos", reactions: { sofia: "Me parece justo.", marco: "¡Acepto el reto!", rosa: "Estructura necesaria." } },
-      { id: "C", text: "Tomar tú la decisión y avanzar para no perder tiempo", reactions: { sofia: "Pero no me escuchaste...", marco: "¡Oye!", rosa: "Eficiente, pero dejó heridas." } }
+      { id: "A", text: "Pedir hablar a solas con cada uno antes de continuar", reactions: { sofía: "Gracias por el espacio.", marco: "Bueno, hablemos.", rosa: "Sabia decisión." } },
+      { id: "B", text: "Proponer al equipo que cada uno defienda su postura por 2 minutos", reactions: { sofía: "Me parece justo.", marco: "¡Acepto el reto!", rosa: "Estructura necesaria." } },
+      { id: "C", text: "Tomar tú la decisión y avanzar para no perder tiempo", reactions: { sofía: "Pero no me escuchaste...", marco: "¡Oye!", rosa: "Eficiente, pero dejó heridas." } }
     ]
   },
   {
     id: 3,
     setup: "Solo queda una hora antes de presentar al directorio. Marco trae una idea creativa de último minuto que podría brillar o destruirlo todo.",
     options: [
-      { id: "A", text: "Validar la idea rápido con el equipo y decidir colectivamente", reactions: { sofia: "Riesgoso, pero democrático.", marco: "¡Confíen en mí!", rosa: "El equipo manda." } },
-      { id: "B", text: "Integrar solo lo más seguro de su idea sin arriesgar lo principal", reactions: { sofia: "Muy prudente.", marco: "Es mejor que nada.", rosa: "Equilibrio perfecto." } },
-      { id: "C", text: "Confiar en él y darle protagonismo en la presentación", reactions: { sofia: "¡Estás loco!", marco: "¡No te fallaré!", rosa: "Valiente apuesta." } }
+      { id: "A", text: "Validar la idea rápido con el equipo y decidir colectivamente", reactions: { sofía: "Riesgoso, pero democrático.", marco: "¡Confíen en mí!", rosa: "El equipo manda." } },
+      { id: "B", text: "Integrar solo lo más seguro de su idea sin arriesgar lo principal", reactions: { sofía: "Muy prudente.", marco: "Es mejor que nada.", rosa: "Equilibrio perfecto." } },
+      { id: "C", text: "Confiar en él y darle protagonismo en la presentación", reactions: { sofía: "¡Estás loco!", marco: "¡No te fallaré!", rosa: "Valiente apuesta." } }
     ]
   }
 ];
