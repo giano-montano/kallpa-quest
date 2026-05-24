@@ -9,38 +9,155 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as RecruiterRouteImport } from './routes/recruiter'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as MapaRouteImport } from './routes/mapa'
+import { Route as CanvasRouteImport } from './routes/canvas'
+import { Route as BossPreviewRouteImport } from './routes/boss-preview'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as Mundo1RouteImport } from './routes/mundo.1'
 
+const RecruiterRoute = RecruiterRouteImport.update({
+  id: '/recruiter',
+  path: '/recruiter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapaRoute = MapaRouteImport.update({
+  id: '/mapa',
+  path: '/mapa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CanvasRoute = CanvasRouteImport.update({
+  id: '/canvas',
+  path: '/canvas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BossPreviewRoute = BossPreviewRouteImport.update({
+  id: '/boss-preview',
+  path: '/boss-preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Mundo1Route = Mundo1RouteImport.update({
+  id: '/mundo/1',
+  path: '/mundo/1',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/boss-preview': typeof BossPreviewRoute
+  '/canvas': typeof CanvasRoute
+  '/mapa': typeof MapaRoute
+  '/onboarding': typeof OnboardingRoute
+  '/recruiter': typeof RecruiterRoute
+  '/mundo/1': typeof Mundo1Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/boss-preview': typeof BossPreviewRoute
+  '/canvas': typeof CanvasRoute
+  '/mapa': typeof MapaRoute
+  '/onboarding': typeof OnboardingRoute
+  '/recruiter': typeof RecruiterRoute
+  '/mundo/1': typeof Mundo1Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/boss-preview': typeof BossPreviewRoute
+  '/canvas': typeof CanvasRoute
+  '/mapa': typeof MapaRoute
+  '/onboarding': typeof OnboardingRoute
+  '/recruiter': typeof RecruiterRoute
+  '/mundo/1': typeof Mundo1Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/boss-preview'
+    | '/canvas'
+    | '/mapa'
+    | '/onboarding'
+    | '/recruiter'
+    | '/mundo/1'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/boss-preview'
+    | '/canvas'
+    | '/mapa'
+    | '/onboarding'
+    | '/recruiter'
+    | '/mundo/1'
+  id:
+    | '__root__'
+    | '/'
+    | '/boss-preview'
+    | '/canvas'
+    | '/mapa'
+    | '/onboarding'
+    | '/recruiter'
+    | '/mundo/1'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BossPreviewRoute: typeof BossPreviewRoute
+  CanvasRoute: typeof CanvasRoute
+  MapaRoute: typeof MapaRoute
+  OnboardingRoute: typeof OnboardingRoute
+  RecruiterRoute: typeof RecruiterRoute
+  Mundo1Route: typeof Mundo1Route
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/recruiter': {
+      id: '/recruiter'
+      path: '/recruiter'
+      fullPath: '/recruiter'
+      preLoaderRoute: typeof RecruiterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mapa': {
+      id: '/mapa'
+      path: '/mapa'
+      fullPath: '/mapa'
+      preLoaderRoute: typeof MapaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/canvas': {
+      id: '/canvas'
+      path: '/canvas'
+      fullPath: '/canvas'
+      preLoaderRoute: typeof CanvasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boss-preview': {
+      id: '/boss-preview'
+      path: '/boss-preview'
+      fullPath: '/boss-preview'
+      preLoaderRoute: typeof BossPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +165,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mundo/1': {
+      id: '/mundo/1'
+      path: '/mundo/1'
+      fullPath: '/mundo/1'
+      preLoaderRoute: typeof Mundo1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BossPreviewRoute: BossPreviewRoute,
+  CanvasRoute: CanvasRoute,
+  MapaRoute: MapaRoute,
+  OnboardingRoute: OnboardingRoute,
+  RecruiterRoute: RecruiterRoute,
+  Mundo1Route: Mundo1Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

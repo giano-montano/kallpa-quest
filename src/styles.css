@@ -4,6 +4,48 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* KallpaQuest pixel-art tokens (validated palette) */
+@theme {
+  --color-kallpa-bg: #FCE99A;
+  --color-kallpa-card: #FFFFFF;
+  --color-kallpa-bar: #1E3A8A;
+  --color-kallpa-accent: #FCD34D;
+  --color-kallpa-success: #10B981;
+  --color-kallpa-locked: #6B7280;
+  --color-kallpa-danger: #DC2626;
+  --color-kallpa-text: #0F172A;
+  --color-kallpa-text-light: #FAFAFA;
+  --font-pixel: "Press Start 2P", system-ui, monospace;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+.font-pixel { font-family: "Press Start 2P", system-ui, monospace; }
+.font-body { font-family: "Inter", system-ui, sans-serif; }
+
+.pixel-border { border: 2px solid #0F172A; }
+.pixel-shadow { box-shadow: 4px 4px 0 0 rgba(15,23,42,1); }
+.pixel-shadow-sm { box-shadow: 2px 2px 0 0 rgba(15,23,42,1); }
+
+.pixel-btn {
+  font-family: "Press Start 2P", system-ui, monospace;
+  border: 2px solid #0F172A;
+  box-shadow: 4px 4px 0 0 rgba(15,23,42,1);
+  border-radius: 2px;
+  padding: 0.75rem 1rem;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  transition: transform 0.05s ease, box-shadow 0.05s ease;
+  cursor: pointer;
+}
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 rgba(15,23,42,1);
+}
+.pixel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 /*
  * Design system definition.
  *
