@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { KallpaShell } from "@/components/KallpaShell";
 import { useKallpa } from "@/lib/store";
+import { guideQuestions } from "@/lib/seed";
 
 export const Route = createFileRoute("/mapa")({
   head: () => ({ meta: [{ title: "Mapa — KallpaQuest" }] }),
@@ -26,7 +27,7 @@ function Mapa() {
 
   const sendFromHub = () => {
     if (draft.trim().length < 5) return;
-    pushChat({ role: "guide", text: "¡HOLA HÉROE! Soy tu Guía IA. Vamos a mapear tu poder real. Primero, ¿ante un problema difícil, qué rol asumes tú?", ts: Date.now() });
+    pushChat({ role: "guide", text: guideQuestions[0], ts: Date.now() });
     pushChat({ role: "user", text: draft.trim(), ts: Date.now() + 1 });
     navigate({ to: "/mundo/1" });
   };
@@ -63,49 +64,63 @@ function Mapa() {
               emoji="🚪"
               title="MUNDO 2: SALA DE CRISIS"
               sub="(Equipos)"
-              status={wp.mundo2Unlocked ? "unlocked" : "locked"}
-              onClick={() => wp.mundo2Unlocked ? toast("Próximamente en v2") : toast.error("Mundo 2 aún bloqueado")}
+              status={wp.mundo2Completed ? "done" : wp.mundo2Unlocked ? "unlocked" : "locked"}
+              onClick={() => {
+                if (wp.mundo2Completed || wp.mundo2Unlocked) {
+                  navigate({ to: "/mundo/2" });
+                } else {
+                  toast.error("Mundo 2 aún bloqueado");
+                }
+              }}
             />
             <span className="text-2xl text-slate-500 font-pixel">···</span>
             <World
               emoji="🏰"
               title="BOSS FINAL"
               sub="(Portales Corporativos)"
-              status="locked"
-              onClick={() => navigate({ to: "/boss-preview" })}
+              status={wp.bossCompleted ? "done" : wp.bossUnlocked ? "unlocked" : "locked"}
+              onClick={() => {
+                if (wp.bossUnlocked) {
+                  navigate({ to: "/mundo/3" });
+                } else {
+                  navigate({ to: "/boss-preview" });
+                }
+              }}
             />
           </div>
         </div>
 
         {/* Chat with guide */}
-        <div>
-          <div className="flex items-end gap-3 mb-3">
-            <div className="flex flex-col items-center">
-              <div className="w-12 h-12 bg-[#1E3A8A] pixel-border flex items-center justify-center text-2xl">🤖</div>
-              <p className="font-pixel text-[8px] mt-1">GUÍA IA</p>
+        {!wp.mundo1Completed && (
+          <div>
+            <div className="flex items-end gap-3 mb-3">
+              <div className="flex flex-col items-center">
+                <div className="w-12 h-12 bg-[#1E3A8A] pixel-border flex items-center justify-center text-2xl">🤖</div>
+                <p className="font-pixel text-[8px] mt-1">GUÍA IA</p>
+              </div>
+              <div className="bg-white pixel-border pixel-shadow p-3 text-sm flex-1">
+                ¡HOLA HÉROE! Soy tu Guía IA. Vamos a mapear tu poder real.<br />
+                Primero, <b>{guideQuestions[0]}</b>
+              </div>
             </div>
-            <div className="bg-white pixel-border pixel-shadow p-3 text-sm flex-1">
-              ¡HOLA HÉROE! Soy tu Guía IA. Vamos a mapear tu poder real.<br />
-              Primero, <b>¿ante un problema difícil, qué rol asumes tú?</b>
-            </div>
-          </div>
 
-          <div className="bg-[#FCE99A] pixel-border p-3">
-            <textarea
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              placeholder="Escribe tu respuesta..."
-              rows={3}
-              className="w-full bg-white pixel-border p-2 text-sm"
-            />
-            <div className="flex gap-2 mt-2">
-              <button className="pixel-btn bg-white text-slate-900 px-3">🎤</button>
-              <button onClick={sendFromHub} disabled={draft.trim().length < 5} className="pixel-btn bg-[#10B981] text-white flex-1">
-                Enviar Respuesta 🚀
-              </button>
+            <div className="bg-[#FCE99A] pixel-border p-3">
+              <textarea
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                placeholder="Escribe tu respuesta..."
+                rows={3}
+                className="w-full bg-white pixel-border p-2 text-sm"
+              />
+              <div className="flex gap-2 mt-2">
+                <button className="pixel-btn bg-white text-slate-900 px-3">🎤</button>
+                <button onClick={sendFromHub} disabled={draft.trim().length < 5} className="pixel-btn bg-[#10B981] text-white flex-1">
+                  Enviar Respuesta 🚀
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         <div className="flex justify-between items-center pt-4">
           <Link to="/recruiter" className="text-xs underline text-slate-700">Vista Reclutador →</Link>

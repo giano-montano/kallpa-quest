@@ -11,10 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as RecruiterRouteImport } from './routes/recruiter'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as MentoresRouteImport } from './routes/mentores'
 import { Route as MapaRouteImport } from './routes/mapa'
 import { Route as CanvasRouteImport } from './routes/canvas'
 import { Route as BossPreviewRouteImport } from './routes/boss-preview'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as Mundo3RouteImport } from './routes/mundo.3'
+import { Route as Mundo2RouteImport } from './routes/mundo.2'
 import { Route as Mundo1RouteImport } from './routes/mundo.1'
 
 const RecruiterRoute = RecruiterRouteImport.update({
@@ -25,6 +28,11 @@ const RecruiterRoute = RecruiterRouteImport.update({
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentoresRoute = MentoresRouteImport.update({
+  id: '/mentores',
+  path: '/mentores',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapaRoute = MapaRouteImport.update({
@@ -47,6 +55,16 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Mundo3Route = Mundo3RouteImport.update({
+  id: '/mundo/3',
+  path: '/mundo/3',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Mundo2Route = Mundo2RouteImport.update({
+  id: '/mundo/2',
+  path: '/mundo/2',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Mundo1Route = Mundo1RouteImport.update({
   id: '/mundo/1',
   path: '/mundo/1',
@@ -58,18 +76,24 @@ export interface FileRoutesByFullPath {
   '/boss-preview': typeof BossPreviewRoute
   '/canvas': typeof CanvasRoute
   '/mapa': typeof MapaRoute
+  '/mentores': typeof MentoresRoute
   '/onboarding': typeof OnboardingRoute
   '/recruiter': typeof RecruiterRoute
   '/mundo/1': typeof Mundo1Route
+  '/mundo/2': typeof Mundo2Route
+  '/mundo/3': typeof Mundo3Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/boss-preview': typeof BossPreviewRoute
   '/canvas': typeof CanvasRoute
   '/mapa': typeof MapaRoute
+  '/mentores': typeof MentoresRoute
   '/onboarding': typeof OnboardingRoute
   '/recruiter': typeof RecruiterRoute
   '/mundo/1': typeof Mundo1Route
+  '/mundo/2': typeof Mundo2Route
+  '/mundo/3': typeof Mundo3Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -77,9 +101,12 @@ export interface FileRoutesById {
   '/boss-preview': typeof BossPreviewRoute
   '/canvas': typeof CanvasRoute
   '/mapa': typeof MapaRoute
+  '/mentores': typeof MentoresRoute
   '/onboarding': typeof OnboardingRoute
   '/recruiter': typeof RecruiterRoute
   '/mundo/1': typeof Mundo1Route
+  '/mundo/2': typeof Mundo2Route
+  '/mundo/3': typeof Mundo3Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -88,27 +115,36 @@ export interface FileRouteTypes {
     | '/boss-preview'
     | '/canvas'
     | '/mapa'
+    | '/mentores'
     | '/onboarding'
     | '/recruiter'
     | '/mundo/1'
+    | '/mundo/2'
+    | '/mundo/3'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/boss-preview'
     | '/canvas'
     | '/mapa'
+    | '/mentores'
     | '/onboarding'
     | '/recruiter'
     | '/mundo/1'
+    | '/mundo/2'
+    | '/mundo/3'
   id:
     | '__root__'
     | '/'
     | '/boss-preview'
     | '/canvas'
     | '/mapa'
+    | '/mentores'
     | '/onboarding'
     | '/recruiter'
     | '/mundo/1'
+    | '/mundo/2'
+    | '/mundo/3'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -116,9 +152,12 @@ export interface RootRouteChildren {
   BossPreviewRoute: typeof BossPreviewRoute
   CanvasRoute: typeof CanvasRoute
   MapaRoute: typeof MapaRoute
+  MentoresRoute: typeof MentoresRoute
   OnboardingRoute: typeof OnboardingRoute
   RecruiterRoute: typeof RecruiterRoute
   Mundo1Route: typeof Mundo1Route
+  Mundo2Route: typeof Mundo2Route
+  Mundo3Route: typeof Mundo3Route
 }
 
 declare module '@tanstack/react-router' {
@@ -135,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/onboarding'
       fullPath: '/onboarding'
       preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mentores': {
+      id: '/mentores'
+      path: '/mentores'
+      fullPath: '/mentores'
+      preLoaderRoute: typeof MentoresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mapa': {
@@ -165,6 +211,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mundo/3': {
+      id: '/mundo/3'
+      path: '/mundo/3'
+      fullPath: '/mundo/3'
+      preLoaderRoute: typeof Mundo3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mundo/2': {
+      id: '/mundo/2'
+      path: '/mundo/2'
+      fullPath: '/mundo/2'
+      preLoaderRoute: typeof Mundo2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mundo/1': {
       id: '/mundo/1'
       path: '/mundo/1'
@@ -180,9 +240,12 @@ const rootRouteChildren: RootRouteChildren = {
   BossPreviewRoute: BossPreviewRoute,
   CanvasRoute: CanvasRoute,
   MapaRoute: MapaRoute,
+  MentoresRoute: MentoresRoute,
   OnboardingRoute: OnboardingRoute,
   RecruiterRoute: RecruiterRoute,
   Mundo1Route: Mundo1Route,
+  Mundo2Route: Mundo2Route,
+  Mundo3Route: Mundo3Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

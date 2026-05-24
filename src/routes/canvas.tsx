@@ -55,7 +55,13 @@ function Canvas() {
               {data.map((s, i) => (
                 <div key={s.skill}>
                   <div className="flex justify-between text-[10px] font-pixel">
-                    <span>{s.skill}</span><span>{s.score}%</span>
+                    <span className="flex items-center gap-1">
+                      {s.skill}
+                      {["LIDERAZGO DE EQUIPO", "NEGOCIACIÓN", "RESOLUCIÓN DE CONFLICTOS"].includes(s.skill) && (
+                        <span className="text-[7px] text-[#7C3AED]">✨ M2</span>
+                      )}
+                    </span>
+                    <span>{s.score}%</span>
                   </div>
                   <div className="h-3 bg-[#FCE99A] pixel-border overflow-hidden">
                     <motion.div
@@ -75,10 +81,14 @@ function Canvas() {
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex gap-2">
               <div className="w-10 h-10 bg-[#1E3A8A] pixel-border flex items-center justify-center text-lg shrink-0">🤖</div>
               <div className="bg-white pixel-border pixel-shadow p-3 text-sm">
-                ¡IMPRESIONANTE, <b>{user.username}</b>! Tu Canvas de Héroe revela tus superpoderes ocultos. Eres fuerte en <b>RESILIENCIA</b> y <b>AUTORREGULACIÓN</b>. Tu área de mayor crecimiento es <b>GESTIÓN DEL TIEMPO</b>.
+                {user.worldsProgress.mundo2Completed ? (
+                  <>Tu Canvas ahora tiene <b>9 dimensiones</b>. Has demostrado habilidades de liderazgo y gestión de crisis. ¡Estás listo para el Boss Final!</>
+                ) : (
+                  <>¡IMPRESIONANTE, <b>{user.username}</b>! Tu Canvas de Héroe revela tus superpoderes ocultos. Eres fuerte en <b>RESILIENCIA</b> y <b>AUTORREGULACIÓN</b>. Tu área de mayor crecimiento es <b>GESTIÓN DEL TIEMPO</b>.</>
+                )}
               </div>
             </motion.div>
-            {showSecond && (
+            {showSecond && !user.worldsProgress.mundo2Completed && (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex gap-2">
                 <div className="w-10 h-10 bg-[#1E3A8A] pixel-border flex items-center justify-center text-lg shrink-0">🤖</div>
                 <div className="bg-[#FCD34D] pixel-border pixel-shadow p-3 text-sm">
@@ -90,12 +100,23 @@ function Canvas() {
             <div className="flex justify-center items-center gap-4 py-3">
               <span className="text-4xl">🛡️</span>
               <span className="text-3xl">→</span>
-              <span className="text-4xl">🚪</span>
+              <span className="text-4xl">{user.worldsProgress.mundo2Completed ? "🏰" : "🚪"}</span>
               <span className="text-[#10B981] text-2xl">✅</span>
             </div>
 
-            <button onClick={() => setOpen(true)} className="pixel-btn bg-[#FCD34D] text-slate-900 w-full">
-              Avanzar al Módulo 2 🔒
+            <button 
+              onClick={() => {
+                if (user.worldsProgress.mundo2Completed) {
+                  navigate({ to: "/mundo/3" });
+                } else if (user.worldsProgress.mundo2Unlocked) {
+                  navigate({ to: "/mundo/2" });
+                } else {
+                  setOpen(true);
+                }
+              }} 
+              className="pixel-btn bg-[#FCD34D] text-slate-900 w-full"
+            >
+              {user.worldsProgress.mundo2Completed ? "Avanzar al Boss Final 🔒" : "Avanzar al Módulo 2 🔒"}
             </button>
           </div>
         </div>
