@@ -21,14 +21,25 @@ function Mundo1() {
 
   useEffect(() => {
     if (!user) { navigate({ to: "/onboarding", replace: true }); return; }
-    if (user.chatHistory.length === 0) {
+    
+    // Obtenemos el historial más fresco directamente del store para evitar problemas de cierres (closures)
+    // especialmente durante el StrictMode de React en desarrollo.
+    const latestHistory = useKallpa.getState().user?.chatHistory || [];
+    
+    if (latestHistory.length === 0) {
       pushChat({ role: "guide", text: guideQuestions[0], ts: Date.now() });
     } else {
-      const lastGuideQ = [...user.chatHistory].reverse().find((m) => m.role === "guide" && guideQuestions.includes(m.text));
-      if (!lastGuideQ) {
-        const userCount = user.chatHistory.filter((m) => m.role === "user").length;
-        if (userCount < guideQuestions.length) {
-          pushChat({ role: "guide", text: guideQuestions[userCount], ts: Date.now() });
+      const lastMsg = latestHistory[latestHistory.length - 1];
+      const userAnswersCount = latestHistory.filter(m => m.role === "user").length;
+      
+      // Si el usuario respondió (último mensaje es "user") y aún faltan preguntas
+      if (lastMsg.role === "user" && userAnswersCount < guideQuestions.length) {
+        const nextQ = guideQuestions[userAnswersCount];
+        
+        // Verificación doble: que no sea el último mensaje y que no esté en el historial
+        const alreadyAsked = latestHistory.some(m => m.role === "guide" && m.text === nextQ);
+        if (!alreadyAsked) {
+          pushChat({ role: "guide", text: nextQ, ts: Date.now() });
         }
       }
     }
