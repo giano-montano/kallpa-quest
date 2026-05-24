@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as RecruiterRouteImport } from './routes/recruiter'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as MapaRouteImport } from './routes/mapa'
 import { Route as CanvasRouteImport } from './routes/canvas'
@@ -16,6 +17,11 @@ import { Route as BossPreviewRouteImport } from './routes/boss-preview'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as Mundo1RouteImport } from './routes/mundo.1'
 
+const RecruiterRoute = RecruiterRouteImport.update({
+  id: '/recruiter',
+  path: '/recruiter',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/canvas': typeof CanvasRoute
   '/mapa': typeof MapaRoute
   '/onboarding': typeof OnboardingRoute
+  '/recruiter': typeof RecruiterRoute
   '/mundo/1': typeof Mundo1Route
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/canvas': typeof CanvasRoute
   '/mapa': typeof MapaRoute
   '/onboarding': typeof OnboardingRoute
+  '/recruiter': typeof RecruiterRoute
   '/mundo/1': typeof Mundo1Route
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/canvas': typeof CanvasRoute
   '/mapa': typeof MapaRoute
   '/onboarding': typeof OnboardingRoute
+  '/recruiter': typeof RecruiterRoute
   '/mundo/1': typeof Mundo1Route
 }
 export interface FileRouteTypes {
@@ -80,9 +89,17 @@ export interface FileRouteTypes {
     | '/canvas'
     | '/mapa'
     | '/onboarding'
+    | '/recruiter'
     | '/mundo/1'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/boss-preview' | '/canvas' | '/mapa' | '/onboarding' | '/mundo/1'
+  to:
+    | '/'
+    | '/boss-preview'
+    | '/canvas'
+    | '/mapa'
+    | '/onboarding'
+    | '/recruiter'
+    | '/mundo/1'
   id:
     | '__root__'
     | '/'
@@ -90,6 +107,7 @@ export interface FileRouteTypes {
     | '/canvas'
     | '/mapa'
     | '/onboarding'
+    | '/recruiter'
     | '/mundo/1'
   fileRoutesById: FileRoutesById
 }
@@ -99,11 +117,19 @@ export interface RootRouteChildren {
   CanvasRoute: typeof CanvasRoute
   MapaRoute: typeof MapaRoute
   OnboardingRoute: typeof OnboardingRoute
+  RecruiterRoute: typeof RecruiterRoute
   Mundo1Route: typeof Mundo1Route
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/recruiter': {
+      id: '/recruiter'
+      path: '/recruiter'
+      fullPath: '/recruiter'
+      preLoaderRoute: typeof RecruiterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/onboarding': {
       id: '/onboarding'
       path: '/onboarding'
@@ -155,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   CanvasRoute: CanvasRoute,
   MapaRoute: MapaRoute,
   OnboardingRoute: OnboardingRoute,
+  RecruiterRoute: RecruiterRoute,
   Mundo1Route: Mundo1Route,
 }
 export const routeTree = rootRouteImport
