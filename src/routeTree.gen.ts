@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as MapaRouteImport } from './routes/mapa'
+import { Route as CanvasRouteImport } from './routes/canvas'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as Mundo1RouteImport } from './routes/mundo.1'
 
@@ -22,6 +23,11 @@ const OnboardingRoute = OnboardingRouteImport.update({
 const MapaRoute = MapaRouteImport.update({
   id: '/mapa',
   path: '/mapa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CanvasRoute = CanvasRouteImport.update({
+  id: '/canvas',
+  path: '/canvas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -37,12 +43,14 @@ const Mundo1Route = Mundo1RouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/canvas': typeof CanvasRoute
   '/mapa': typeof MapaRoute
   '/onboarding': typeof OnboardingRoute
   '/mundo/1': typeof Mundo1Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/canvas': typeof CanvasRoute
   '/mapa': typeof MapaRoute
   '/onboarding': typeof OnboardingRoute
   '/mundo/1': typeof Mundo1Route
@@ -50,20 +58,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/canvas': typeof CanvasRoute
   '/mapa': typeof MapaRoute
   '/onboarding': typeof OnboardingRoute
   '/mundo/1': typeof Mundo1Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/mapa' | '/onboarding' | '/mundo/1'
+  fullPaths: '/' | '/canvas' | '/mapa' | '/onboarding' | '/mundo/1'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/mapa' | '/onboarding' | '/mundo/1'
-  id: '__root__' | '/' | '/mapa' | '/onboarding' | '/mundo/1'
+  to: '/' | '/canvas' | '/mapa' | '/onboarding' | '/mundo/1'
+  id: '__root__' | '/' | '/canvas' | '/mapa' | '/onboarding' | '/mundo/1'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CanvasRoute: typeof CanvasRoute
   MapaRoute: typeof MapaRoute
   OnboardingRoute: typeof OnboardingRoute
   Mundo1Route: typeof Mundo1Route
@@ -85,6 +95,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MapaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/canvas': {
+      id: '/canvas'
+      path: '/canvas'
+      fullPath: '/canvas'
+      preLoaderRoute: typeof CanvasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -104,6 +121,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CanvasRoute: CanvasRoute,
   MapaRoute: MapaRoute,
   OnboardingRoute: OnboardingRoute,
   Mundo1Route: Mundo1Route,
