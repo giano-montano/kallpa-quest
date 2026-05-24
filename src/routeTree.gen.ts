@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as MapaRouteImport } from './routes/mapa'
 import { Route as CanvasRouteImport } from './routes/canvas'
+import { Route as BossPreviewRouteImport } from './routes/boss-preview'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as Mundo1RouteImport } from './routes/mundo.1'
 
@@ -30,6 +31,11 @@ const CanvasRoute = CanvasRouteImport.update({
   path: '/canvas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BossPreviewRoute = BossPreviewRouteImport.update({
+  id: '/boss-preview',
+  path: '/boss-preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -43,6 +49,7 @@ const Mundo1Route = Mundo1RouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/boss-preview': typeof BossPreviewRoute
   '/canvas': typeof CanvasRoute
   '/mapa': typeof MapaRoute
   '/onboarding': typeof OnboardingRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/boss-preview': typeof BossPreviewRoute
   '/canvas': typeof CanvasRoute
   '/mapa': typeof MapaRoute
   '/onboarding': typeof OnboardingRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/boss-preview': typeof BossPreviewRoute
   '/canvas': typeof CanvasRoute
   '/mapa': typeof MapaRoute
   '/onboarding': typeof OnboardingRoute
@@ -65,14 +74,28 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/canvas' | '/mapa' | '/onboarding' | '/mundo/1'
+  fullPaths:
+    | '/'
+    | '/boss-preview'
+    | '/canvas'
+    | '/mapa'
+    | '/onboarding'
+    | '/mundo/1'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/canvas' | '/mapa' | '/onboarding' | '/mundo/1'
-  id: '__root__' | '/' | '/canvas' | '/mapa' | '/onboarding' | '/mundo/1'
+  to: '/' | '/boss-preview' | '/canvas' | '/mapa' | '/onboarding' | '/mundo/1'
+  id:
+    | '__root__'
+    | '/'
+    | '/boss-preview'
+    | '/canvas'
+    | '/mapa'
+    | '/onboarding'
+    | '/mundo/1'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BossPreviewRoute: typeof BossPreviewRoute
   CanvasRoute: typeof CanvasRoute
   MapaRoute: typeof MapaRoute
   OnboardingRoute: typeof OnboardingRoute
@@ -102,6 +125,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CanvasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/boss-preview': {
+      id: '/boss-preview'
+      path: '/boss-preview'
+      fullPath: '/boss-preview'
+      preLoaderRoute: typeof BossPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -121,6 +151,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BossPreviewRoute: BossPreviewRoute,
   CanvasRoute: CanvasRoute,
   MapaRoute: MapaRoute,
   OnboardingRoute: OnboardingRoute,
