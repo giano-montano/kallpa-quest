@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { PixelTopBar } from "@/components/KallpaShell";
 import { mentors } from "@/lib/seed";
+import { useKallpa } from "@/lib/store";
 
 export const Route = createFileRoute("/boss-preview")({
   head: () => ({ meta: [{ title: "Boss Final — KallpaQuest" }] }),
@@ -12,10 +13,15 @@ export const Route = createFileRoute("/boss-preview")({
 
 function BossPreview() {
   const navigate = useNavigate();
+  const user = useKallpa(s => s.user);
   const [stage, setStage] = useState(0);
   const andrea = mentors[0];
 
   useEffect(() => {
+    if (user?.worldsProgress.mundo2Completed) {
+      navigate({ to: "/mundo/3", replace: true });
+      return;
+    }
     const timers = [
       setTimeout(() => setStage(1), 500),
       setTimeout(() => setStage(2), 1000),
@@ -23,7 +29,7 @@ function BossPreview() {
       setTimeout(() => setStage(4), 2000),
     ];
     return () => timers.forEach(clearTimeout);
-  }, []);
+  }, [user, navigate]);
 
   const particles = Array.from({ length: 16 });
 
