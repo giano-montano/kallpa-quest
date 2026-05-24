@@ -11,6 +11,7 @@ export type WorldsProgress = {
   mundo2Unlocked: boolean;
   mundo2Completed: boolean;
   bossUnlocked: boolean;
+  bossCompleted: boolean;
 };
 
 export type User = {
@@ -25,6 +26,8 @@ export type User = {
   canvasFoda: Skill[];
   chatHistory: ChatMsg[];
   unlockedMentors: string[];
+  currentScenario: number;
+  selectedOptions: Record<number, string>;
 };
 
 type State = {
@@ -44,10 +47,18 @@ export const makeBlankUser = (partial: Partial<User> = {}): User => ({
   region: "",
   studyOrTrade: "",
   interests: [],
-  worldsProgress: { mundo1Completed: false, mundo2Unlocked: false, mundo2Completed: false, bossUnlocked: false },
+  worldsProgress: { 
+    mundo1Completed: false, 
+    mundo2Unlocked: false, 
+    mundo2Completed: false, 
+    bossUnlocked: false,
+    bossCompleted: false 
+  },
   canvasFoda: defaultCanvas,
   chatHistory: [],
   unlockedMentors: [],
+  currentScenario: 0,
+  selectedOptions: {},
   ...partial,
 });
 
