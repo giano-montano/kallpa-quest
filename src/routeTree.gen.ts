@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as MapaRouteImport } from './routes/mapa'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as Mundo1RouteImport } from './routes/mundo.1'
 
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
@@ -28,35 +29,44 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Mundo1Route = Mundo1RouteImport.update({
+  id: '/mundo/1',
+  path: '/mundo/1',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/mapa': typeof MapaRoute
   '/onboarding': typeof OnboardingRoute
+  '/mundo/1': typeof Mundo1Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/mapa': typeof MapaRoute
   '/onboarding': typeof OnboardingRoute
+  '/mundo/1': typeof Mundo1Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/mapa': typeof MapaRoute
   '/onboarding': typeof OnboardingRoute
+  '/mundo/1': typeof Mundo1Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/mapa' | '/onboarding'
+  fullPaths: '/' | '/mapa' | '/onboarding' | '/mundo/1'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/mapa' | '/onboarding'
-  id: '__root__' | '/' | '/mapa' | '/onboarding'
+  to: '/' | '/mapa' | '/onboarding' | '/mundo/1'
+  id: '__root__' | '/' | '/mapa' | '/onboarding' | '/mundo/1'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   MapaRoute: typeof MapaRoute
   OnboardingRoute: typeof OnboardingRoute
+  Mundo1Route: typeof Mundo1Route
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mundo/1': {
+      id: '/mundo/1'
+      path: '/mundo/1'
+      fullPath: '/mundo/1'
+      preLoaderRoute: typeof Mundo1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   MapaRoute: MapaRoute,
   OnboardingRoute: OnboardingRoute,
+  Mundo1Route: Mundo1Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
