@@ -81,6 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "KallpaQuest" },
+      { name: "twitter:description", content: "Construye tu ventaja competitiva con impacto real" },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/755d0f49-9062-4a94-8030-4cde5eedfb80/id-preview-39238f61--c06401d7-b56d-4bbb-b575-70c863666946.lovable.app-1779584493454.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/755d0f49-9062-4a94-8030-4cde5eedfb80/id-preview-39238f61--c06401d7-b56d-4bbb-b575-70c863666946.lovable.app-1779584493454.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
