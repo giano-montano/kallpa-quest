@@ -143,10 +143,10 @@ function Canvas() {
                     m: "Organiza tareas y reduce fricción al postular."
                   },
                   {
-                    p: "edX", i: "📚", 
-                    t: "Time Management and Productivity for Effective Goals",
-                    u: "https://www.edx.org/learn/business-management/state-bank-of-india-time-management-and-productivity-for-effective-goal-execution",
-                    m: "Productividad para ejecutar metas y plazos."
+                    p: "Voluntariado PROA", i: "📚", 
+                    t: "Plataforma de voluntariados alineados con tu carrera",
+                    u: "https://proa.pe/sobre-proa",
+                    m: "Impulsa tus habilidades."
                   }
                 ].map((c, idx) => (
                   <a 
