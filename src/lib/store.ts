@@ -21,6 +21,15 @@ export type User = {
   age: number;
   region: string;
   studyOrTrade: string;
+  university: string;
+  cycle: string;
+  hasExperience: boolean;
+  goals: string[];
+  heroClass: string;
+  xp: number;
+  level: number;
+  reputation: number;
+  streak: number;
   interests: string[];
   worldsProgress: WorldsProgress;
   canvasFoda: Skill[];
@@ -36,6 +45,7 @@ type State = {
   updateUser: (patch: Partial<User>) => void;
   pushChat: (m: ChatMsg) => void;
   setWorlds: (patch: Partial<WorldsProgress>) => void;
+  addXP: (amount: number) => void;
   reset: () => void;
 };
 
@@ -46,6 +56,15 @@ export const makeBlankUser = (partial: Partial<User> = {}): User => ({
   age: 18,
   region: "",
   studyOrTrade: "",
+  university: "",
+  cycle: "",
+  hasExperience: false,
+  goals: [],
+  heroClass: "Novato",
+  xp: 0,
+  level: 1,
+  reputation: 0,
+  streak: 1,
   interests: [],
   worldsProgress: { 
     mundo1Completed: false, 
@@ -70,6 +89,12 @@ export const useKallpa = create<State>()(
       updateUser: (patch) => set((s) => (s.user ? { user: { ...s.user, ...patch } } : s)),
       pushChat: (m) => set((s) => (s.user ? { user: { ...s.user, chatHistory: [...s.user.chatHistory, m] } } : s)),
       setWorlds: (patch) => set((s) => (s.user ? { user: { ...s.user, worldsProgress: { ...s.user.worldsProgress, ...patch } } } : s)),
+      addXP: (amount) => set((s) => {
+        if (!s.user) return s;
+        const newXP = s.user.xp + amount;
+        const newLevel = Math.floor(newXP / 1000) + 1;
+        return { user: { ...s.user, xp: newXP, level: newLevel } };
+      }),
       reset: () => {
         if (typeof window !== "undefined") localStorage.removeItem("kallpaquest-store");
         set({ user: null });
