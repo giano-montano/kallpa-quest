@@ -118,6 +118,57 @@ function Canvas() {
             >
               {user.worldsProgress.mundo2Completed ? "Avanzar al Boss Final 🔒" : "Avanzar al Módulo 2 🔒"}
             </button>
+
+            {/* Recommended Courses Block */}
+            <div className="bg-white pixel-border pixel-shadow p-3 mt-4 space-y-3">
+              <div className="text-center sm:text-left">
+                <h3 className="font-pixel text-[10px] text-[#1E3A8A]">CURSOS RECOMENDADOS</h3>
+                <p className="text-[8px] text-slate-600 mt-1 uppercase leading-tight">
+                  Basado en tu FODA y en lo que buscan perfiles como los de BCP
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-2">
+                {[
+                  {
+                    p: "Coursera", i: "⏱️", 
+                    t: "Work Smarter, Not Harder: Time Management for Productivity",
+                    u: "https://www.coursera.org/learn/work-smarter-not-harder",
+                    m: "Priorización y productividad personal."
+                  },
+                  {
+                    p: "LinkedIn Learning", i: "💬", 
+                    t: "Time Management Fundamentals",
+                    u: "https://www.linkedin.com/learning/time-management-fundamentals-14548057",
+                    m: "Organiza tareas y reduce fricción al postular."
+                  },
+                  {
+                    p: "edX", i: "📚", 
+                    t: "Time Management and Productivity for Effective Goals",
+                    u: "https://www.edx.org/learn/business-management/state-bank-of-india-time-management-and-productivity-for-effective-goal-execution",
+                    m: "Productividad para ejecutar metas y plazos."
+                  }
+                ].map((c, idx) => (
+                  <a 
+                    key={idx} 
+                    href={c.u} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-2 bg-slate-50 pixel-border hover:bg-[#FCE99A] transition-colors group"
+                  >
+                    <span className="text-2xl group-hover:scale-110 transition-transform">{c.i}</span>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-pixel text-[7px] text-[#1E3A8A] truncate">{c.p}</p>
+                      <h4 className="text-[9px] font-bold text-slate-800 leading-tight line-clamp-1">{c.t}</h4>
+                      <p className="text-[8px] text-slate-500 italic mt-0.5">{c.m}</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+              <p className="text-[7px] text-center text-slate-400 italic">
+                Recomendación automática para fortalecer tu perfil antes de postular
+              </p>
+            </div>
           </div>
         </div>
       </div>
