@@ -7,7 +7,7 @@
 Un RPG web en pixel art que convierte las habilidades blandas de jóvenes sin experiencia laboral<br>
 en algo que un reclutador sí puede leer. Hecho para la Hackathon de Becas BCP 2026.
 
-### [▶ Jugar](https://kallpa-quest-builder.gianomontanoc.workers.dev) · [🎥 Ver el pitch](https://www.youtube.com/watch?v=BLoUfS0cmUc)
+### [▶ Jugar](https://kallpa-quest-builder.gianomontanoc.workers.dev) · [🎥 Ver el pitch](https://www.youtube.com/watch?v=BLoUfS0cmUc) · [📑 Presentación](docs/KallpaQuest-pitch.pdf)
 
 [![Pantalla de inicio de KallpaQuest](docs/img/inicio.png)](https://kallpa-quest-builder.gianomontanoc.workers.dev)
 
